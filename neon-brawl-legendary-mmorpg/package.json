@@ -1,0 +1,20 @@
+{
+  "name": "neon-brawl-legendary-mmorpg",
+  "version": "4.0.0",
+  "description": "MMORPG 2D online multijugador con lobby, amigos, clases, personalizacion, mapas, jefes y ranking.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": ["mmorpg", "2d", "online", "socket.io", "node", "render"],
+  "author": "ChatGPT + Joaquin",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.19.2",
+    "socket.io": "^4.7.5"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

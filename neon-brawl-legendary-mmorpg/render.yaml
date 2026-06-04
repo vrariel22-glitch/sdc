@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: neon-brawl-legendary-mmorpg
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATA_DIR
+        value: /var/data
+      - key: SAVE_INTERVAL_MS
+        value: 12000
+      - key: TICK_RATE
+        value: 30
+      - key: SNAPSHOT_RATE
+        value: 20
+    disk:
+      name: neon-brawl-data
+      mountPath: /var/data
+      sizeGB: 1

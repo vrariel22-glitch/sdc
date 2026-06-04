@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Neon Brawl Legendary MMORPG</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="boot" class="boot-screen">
+    <div class="boot-logo">NEON BRAWL</div>
+    <div class="boot-sub">LEGENDARY MMORPG ONLINE</div>
+    <div class="boot-bar"><span></span></div>
+  </div>
+
+  <main id="authScreen" class="screen auth-screen">
+    <section class="auth-hero glass-panel">
+      <div class="crest">⚔</div>
+      <h1>Neon Brawl <span>Legendary</span></h1>
+      <p>MMORPG 2D online con personajes personalizables, regiones, amigos, lobby, jefes, mapas vivos, rankings y pase de temporada.</p>
+      <div class="feature-grid">
+        <span>🌎 Regiones</span><span>🧙 Razas</span><span>⚔ Clases</span><span>👥 Amigos</span><span>🐉 Jefes</span><span>🏆 Ranking</span>
+      </div>
+    </section>
+
+    <section class="auth-card glass-panel">
+      <div class="tabs compact-tabs">
+        <button class="tab active" data-auth-tab="login">Ingresar</button>
+        <button class="tab" data-auth-tab="register">Crear cuenta</button>
+      </div>
+      <form id="loginForm" class="auth-form active">
+        <label>Usuario<input id="loginUser" autocomplete="username" placeholder="tu nombre" /></label>
+        <label>Contraseña<input id="loginPass" type="password" autocomplete="current-password" placeholder="••••" /></label>
+        <button class="primary-btn" type="submit">Entrar al mundo</button>
+      </form>
+      <form id="registerForm" class="auth-form">
+        <label>Usuario<input id="regUser" autocomplete="username" maxlength="18" placeholder="nombre del héroe" /></label>
+        <label>Contraseña<input id="regPass" type="password" autocomplete="new-password" placeholder="mínimo 4 caracteres" /></label>
+        <button class="primary-btn" type="submit">Crear héroe</button>
+      </form>
+      <p id="authMsg" class="msg"></p>
+    </section>
+  </main>
+
+  <main id="lobbyScreen" class="screen lobby hidden">
+    <header class="topbar glass-panel">
+      <div class="brand"><span class="brand-mark">NB</span><div><b>Neon Brawl</b><small>Legendary MMORPG</small></div></div>
+      <nav class="lobby-nav">
+        <button class="nav-btn active" data-panel="playPanel">Jugar</button>
+        <button class="nav-btn" data-panel="characterPanel">Personaje</button>
+        <button class="nav-btn" data-panel="friendsPanel">Amigos</button>
+        <button class="nav-btn" data-panel="progressPanel">Progreso</button>
+        <button class="nav-btn" data-panel="shopPanel">Tienda</button>
+        <button class="nav-btn" data-panel="settingsPanel">Gráficos</button>
+      </nav>
+      <div class="profile-pill"><span id="profileName">Jugador</span><b id="profileLevel">Nv. 1</b></div>
+    </header>
+
+    <section class="lobby-layout">
+      <aside class="hero-preview glass-panel">
+        <canvas id="previewCanvas" width="420" height="520"></canvas>
+        <div class="hero-tags"><span id="previewRace">Humano</span><span id="previewClass">Ronin</span><span id="previewPower">Poder 100</span></div>
+      </aside>
+
+      <section class="lobby-main glass-panel">
+        <div id="playPanel" class="panel active">
+          <div class="section-head"><div><h2>Lobby de inicio</h2><p>Elegí región, mapa y entrá con amigos reales.</p></div><button id="refreshMe" class="ghost-btn">Actualizar</button></div>
+          <div class="play-grid">
+            <label>Región
+              <select id="regionSelect"></select>
+              <small id="regionHint">Ping estimado por zona.</small>
+            </label>
+            <label>Mapa / bioma
+              <select id="mapSelect"></select>
+              <small id="mapHint">Dificultad y jefe del mapa.</small>
+            </label>
+            <label>Modo
+              <select id="modeSelect"><option>Co-op Aventura</option><option>Boss Rush</option><option>PvP Social</option><option>Ranked Arena</option></select>
+            </label>
+            <label>Calidad rápida
+              <select id="quickQuality"><option value="ultra">Ultra</option><option value="high">Alta</option><option value="medium">Media</option><option value="low">Baja</option></select>
+            </label>
+          </div>
+          <div class="map-card" id="mapCard"></div>
+          <button id="playBtn" class="mega-btn">Entrar al mundo online</button>
+          <div class="leader-box"><h3>Ranking global</h3><div id="leaderboard"></div></div>
+        </div>
+
+        <div id="characterPanel" class="panel">
+          <div class="section-head"><div><h2>Crear y personalizar personaje</h2><p>La preview se mueve y muestra raza, clase, armadura, aura y arma.</p></div><button id="saveCharacter" class="primary-btn small">Guardar</button></div>
+          <div class="creator-grid">
+            <div class="creator-block"><h3>Raza</h3><div id="raceList" class="choice-list"></div></div>
+            <div class="creator-block"><h3>Clase</h3><div id="classList" class="choice-list"></div></div>
+            <div class="creator-block wide"><h3>Detalles visuales</h3><div id="cosmeticControls" class="cosmetics-grid"></div></div>
+          </div>
+        </div>
+
+        <div id="friendsPanel" class="panel">
+          <div class="section-head"><div><h2>Amigos y social</h2><p>Agregá jugadores por nombre. Si están online se ven conectados.</p></div></div>
+          <div class="friend-add"><input id="friendName" placeholder="Nombre del jugador" /><button id="addFriend" class="primary-btn small">Añadir</button></div>
+          <div class="two-cols"><div><h3>Solicitudes</h3><div id="requestsList" class="list"></div></div><div><h3>Amigos</h3><div id="friendsList" class="list"></div></div></div>
+        </div>
+
+        <div id="progressPanel" class="panel">
+          <div class="section-head"><div><h2>Misiones y pase de temporada</h2><p>XP, oro, recompensas y pase de 60 niveles.</p></div></div>
+          <div class="two-cols"><div><h3>Misiones</h3><div id="questList" class="list"></div></div><div><h3>Pase</h3><div id="passList" class="pass-list"></div></div></div>
+        </div>
+
+        <div id="shopPanel" class="panel">
+          <div class="section-head"><div><h2>Tienda</h2><p>Comprá items, auras, capas, armas y mejoras visuales.</p></div><div class="wallet"><b id="walletGold">0 oro</b><b id="walletCrystals">0 cristales</b></div></div>
+          <div id="shopList" class="shop-grid"></div>
+        </div>
+
+        <div id="settingsPanel" class="panel">
+          <div class="section-head"><div><h2>Ajustes gráficos profesionales</h2><p>Controlá detalles de ambiente, partículas, sombras, sonido y suavizado.</p></div><button id="applyGraphics" class="primary-btn small">Aplicar</button></div>
+          <div class="settings-grid">
+            <label>Calidad<select id="gQuality"><option value="ultra">Ultra</option><option value="high">Alta</option><option value="medium">Media</option><option value="low">Baja</option></select></label>
+            <label>Escala render<input id="gScale" type="range" min="0.65" max="1" step="0.05" value="1" /></label>
+            <label>Follaje / hojas<input id="gFoliage" type="range" min="0" max="1" step="0.05" value="1" /></label>
+            <label>Partículas<input id="gParticles" type="range" min="0" max="1" step="0.05" value="1" /></label>
+            <label>Sombras<select id="gShadows"><option value="on">Activadas</option><option value="off">Desactivadas</option></select></label>
+            <label>Clima<select id="gWeather"><option value="on">Activado</option><option value="off">Desactivado</option></select></label>
+            <label>Suavizado online<select id="gSmooth"><option value="on">Interpolación ON</option><option value="off">Directo</option></select></label>
+            <label>Sonido<select id="gSound"><option value="on">Activado</option><option value="off">Silenciado</option></select></label>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <main id="gameScreen" class="game hidden">
+    <canvas id="gameCanvas"></canvas>
+    <div class="hud top-left glass-panel">
+      <div class="hud-name"><b id="hudName">Jugador</b><span id="hudClass">Clase</span></div>
+      <div class="bar"><i id="hpBar"></i><span id="hpText">100/100</span></div>
+      <div class="bar energy"><i id="energyBar"></i><span id="energyText">100/100</span></div>
+      <div class="hud-row"><span id="hudLevel">Nv. 1</span><span id="hudGold">0 oro</span><span id="pingText">-- ms</span></div>
+    </div>
+    <div class="hud top-center glass-panel"><b id="worldName">Mapa</b><span id="worldInfo">Región</span></div>
+    <div class="hud top-right glass-panel minimap-wrap"><canvas id="minimap" width="180" height="180"></canvas></div>
+    <div class="hud bottom-center skillbar glass-panel">
+      <button data-skill="Q"><b>Q</b><span id="skillQ">Skill</span></button>
+      <button data-skill="E"><b>E</b><span id="skillE">Skill</span></button>
+      <button data-skill="R"><b>R</b><span id="skillR">Ultimate</span></button>
+      <button data-item="potion_small"><b>1</b><span>Poción</span></button>
+      <button id="leaveWorld"><b>ESC</b><span>Salir</span></button>
+    </div>
+    <div class="hud chat glass-panel"><div id="chatLog"></div><input id="chatInput" maxlength="160" placeholder="Enter para chatear..." /></div>
+    <div id="bossHud" class="boss-hud hidden"><b id="bossName">Jefe</b><div class="bar boss"><i id="bossBar"></i></div></div>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/client.js"></script>
+</body>
+</html>
